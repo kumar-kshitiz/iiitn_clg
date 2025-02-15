@@ -1,0 +1,212 @@
+import React, { useState } from 'react';
+import { Menu, X, Search } from 'lucide-react';
+
+const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSubmenu, setActiveSubmenu] = useState<number | null>(null);
+
+  const menuItems = [
+    { 
+      id: 1, 
+      title: 'ABOUT US', 
+      links: ['Act (PPP)', 'Statute', 'Institute Profile', 'Facilities', 'Annual Report', 'MoU'] 
+    },
+    { 
+      id: 2, 
+      title: 'GOVERNANCE', 
+      categories: [
+        {
+          title: 'Committee',
+          links: ['Board Of Governors', 'Financial Committee', 'Senate', 'Building Works Committee']
+        },
+        {
+          title: 'Administration',
+          links: ['Chairman', 'Director', 'Registrar', 'Staff']
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: 'DEPARTMENT',
+      categories: [
+        {
+          title: 'Basic Science',
+          links: ['About Department', 'BoS', 'Achievements', 'Research', 'Faculty', 'Staff', 'Projects', 'Laboratory', 'Events']
+        },
+        {
+          title: 'Computer Science',
+          links: ['About Department', 'BoS', 'Achievements', 'Research', 'Faculty', 'Staff', 'Projects', 'Laboratory', 'Events']
+        },
+        {
+          title: 'Electronics & Communication',
+          links: ['About Department', 'BoS', 'Achievements', 'Research', 'Faculty', 'Staff', 'Projects', 'Laboratory', 'Events']
+        },
+        {
+          title: 'Doctoral Programme',
+          links: ['Overview (PhD)', 'Doctoral Programmer Features', 'Research Areas', 'Operational Details', 'Important Proformas', 'CheckLists', 'Contact Us']
+        },
+        {
+          title: 'Programs',
+          links: ['B. Tech', 'PG Diploma', 'PHD', 'M. Tech', 'Curriculum', 'Reports']
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: 'ADMISSIONS',
+      links: ['Undergraduate B.Tech', 'Postgraduate', 'UG Academic Rule Book', 'PG Academic Rule Book']
+    },
+    {
+      id: 5,
+      title: 'ALUMNI',
+      links: ['Member Login', 'Members', 'About Us']
+    },
+    {
+      id: 6,
+      title: 'PLACEMENTS',
+      links: ['About Us', 'Why Recruit From IIITN', 'Nagpur', 'Placement', 'For Companies', 'For Students', 'Contact T&P', 'Internship']
+    },
+    {
+      id: 7,
+      title: 'STUDENTS',
+      links: ['Activities', 'Achievements', 'Clinical Counselling', 'Scholarships', 'Hostel', 'Students Mess', 'Download', 'Convocation 2023', 'Fees']
+    },
+    {
+      id: 8,
+      title: 'NIRF',
+      links: ['NIRF 2025', 'NIRF 2024', 'NIRF 2023']
+    },
+    {
+      id: 9,
+      title: 'OTHERS',
+      links: ['Consultancy', 'Institution Innovation Council', 'Official Documents', 'Electoral Literacy Club', 'Guess House', 'Press Release']
+    }
+  ];
+
+  return (
+    <>
+      <nav className="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-sm z-50 shadow-sm">
+        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+          <button
+            onClick={() => setIsMenuOpen(true)}
+            className="text-gray-800 hover:text-gray-600 transition-colors"
+          >
+            <Menu size={24} />
+          </button>
+
+          <a href="/" className="flex items-center gap-3">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/en/7/77/IIIT_Nagpur_Logo.png"
+              alt="IIIT Nagpur"
+              className="h-12 w-auto"
+            />
+            <div className="text-center">
+              <h3 className="font-bold text-lg leading-tight">IIIT</h3>
+              <span className="text-sm">Nagpur</span>
+            </div>
+          </a>
+
+          <div className="relative">
+            <input
+              type="search"
+              placeholder="Search..."
+              className="pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none"
+            />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+          </div>
+        </div>
+      </nav>
+
+      {/* Full Screen Menu */}
+      {isMenuOpen && (
+        <div className="fixed inset-0 bg-[#151515] z-50 overflow-hidden">
+          <button
+            onClick={() => setIsMenuOpen(false)}
+            className="absolute top-4 left-4 text-white hover:text-gray-300 transition-colors"
+          >
+            <X size={24} />
+          </button>
+
+          <div className="flex h-full">
+            {/* Main Menu */}
+            <div className="w-64 bg-[#151515] p-6 flex flex-col space-y-2">
+              {menuItems.map((item) => (
+                <button
+                  key={item.id}
+                  onMouseEnter={() => setActiveSubmenu(item.id)}
+                  className={`text-white text-lg py-3 px-4 text-left hover:bg-white/20 transition-colors rounded-lg ${
+                    activeSubmenu === item.id ? 'bg-white/20' : ''
+                  }`}
+                >
+                  {item.title}
+                </button>
+              ))}
+            </div>
+
+            {/* Submenu */}
+            <div className="flex-1 bg-[#151515]/90 p-8">
+              {activeSubmenu && (
+                <div className="h-full overflow-y-auto">
+                  {menuItems.find(item => item.id === activeSubmenu)?.categories ? (
+                    <div className="grid grid-cols-2 gap-8">
+                      {menuItems
+                        .find(item => item.id === activeSubmenu)
+                        ?.categories?.map((category, idx) => (
+                          <div key={idx} className="space-y-4">
+                            <h4 className="text-white text-xl font-medium bg-orange-500 py-2 px-4 rounded-lg text-center">
+                              {category.title}
+                            </h4>
+                            <div className="space-y-2">
+                              {category.links.map((link, linkIdx) => (
+                                <a
+                                  key={linkIdx}
+                                  href="#"
+                                  className="block text-white py-3 px-4 hover:bg-white/20 transition-colors rounded-lg border-b border-white/20"
+                                >
+                                  {link}
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {menuItems
+                        .find(item => item.id === activeSubmenu)
+                        ?.links?.map((link, idx) => (
+                          <a
+                            key={idx}
+                            href="#"
+                            className="block text-white py-3 px-4 hover:bg-white/20 transition-colors rounded-lg border-b border-white/20"
+                          >
+                            {link}
+                          </a>
+                        ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="absolute bottom-0 left-0 w-full bg-orange-500 px-6 py-3 flex justify-between items-center">
+            <img
+              src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1186&q=80"
+              alt="Campus"
+              className="h-8 w-auto rounded"
+            />
+            <div className="flex items-center gap-2 text-white">
+              <a href="#" className="hover:underline">Login</a>
+              <span>/</span>
+              <a href="#" className="hover:underline">Sign-Up</a>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default Navbar;
