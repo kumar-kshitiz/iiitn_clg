@@ -1,18 +1,20 @@
 import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Placements from './pages/Placements';
+// Import other pages/components as needed
 
-function App() {
+const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <BrowserRouter>
       <Navbar />
-      <main className="pt-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-3xl font-bold text-gray-900">Welcome to IIIT Nagpur</h1>
-          {/* Add your main content here */}
-        </div>
-      </main>
-    </div>
+      <Routes>
+        {/* Other routes */}
+        <Route path="/placements" element={<Navigate to="/placements/about-us" />} />
+        <Route path="/placements/:subpage" element={<Placements />} />
+      </Routes>
+    </BrowserRouter>
   );
-}
+};
 
 export default App;

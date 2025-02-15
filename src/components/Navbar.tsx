@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Menu, X, Search } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSubmenu, setActiveSubmenu] = useState<number | null>(null);
+  const navigate = useNavigate();
 
   const menuItems = [
     { 
@@ -64,7 +66,16 @@ const Navbar = () => {
     {
       id: 6,
       title: 'PLACEMENTS',
-      links: ['About Us', 'Why Recruit From IIITN', 'Nagpur', 'Placement', 'For Companies', 'For Students', 'Contact T&P', 'Internship']
+      path: '/placements',
+      links: [
+        'About Us',
+        'Why Recruit from IIITN Nagpur?',
+        'Placement Statistics',
+        'For Companies',
+        'For Students',
+        'Contact T&P',
+        'Internships'
+      ]
     },
     {
       id: 7,
@@ -85,6 +96,7 @@ const Navbar = () => {
 
   return (
     <>
+      {/* Top Navbar */}
       <nav className="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-sm z-50 shadow-sm">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <button
@@ -128,12 +140,19 @@ const Navbar = () => {
           </button>
 
           <div className="flex h-full">
-            {/* Main Menu */}
+            {/* Main Menu (Left Panel) */}
             <div className="w-64 bg-[#151515] p-6 flex flex-col space-y-2">
               {menuItems.map((item) => (
                 <button
                   key={item.id}
                   onMouseEnter={() => setActiveSubmenu(item.id)}
+                  onClick={() => {
+                    // Navigate immediately only if the item has a path and NO submenu options.
+                    if (item.path && !item.links) {
+                      navigate(item.path);
+                      setIsMenuOpen(false);
+                    }
+                  }}
                   className={`text-white text-lg py-3 px-4 text-left hover:bg-white/20 transition-colors rounded-lg ${
                     activeSubmenu === item.id ? 'bg-white/20' : ''
                   }`}
@@ -143,46 +162,58 @@ const Navbar = () => {
               ))}
             </div>
 
-            {/* Submenu */}
+            {/* Submenu (Right Panel) */}
             <div className="flex-1 bg-[#151515]/90 p-8">
               {activeSubmenu && (
                 <div className="h-full overflow-y-auto">
                   {menuItems.find(item => item.id === activeSubmenu)?.categories ? (
+                    // For items with categories (grouped submenu)
                     <div className="grid grid-cols-2 gap-8">
-                      {menuItems
-                        .find(item => item.id === activeSubmenu)
-                        ?.categories?.map((category, idx) => (
-                          <div key={idx} className="space-y-4">
-                            <h4 className="text-white text-xl font-medium bg-orange-500 py-2 px-4 rounded-lg text-center">
-                              {category.title}
-                            </h4>
-                            <div className="space-y-2">
-                              {category.links.map((link, linkIdx) => (
-                                <a
+                      {menuItems.find(item => item.id === activeSubmenu)?.categories?.map((category, idx) => (
+                        <div key={idx} className="space-y-4">
+                          <h4 className="text-white text-xl font-medium bg-orange-500 py-2 px-4 rounded-lg text-center">
+                            {category.title}
+                          </h4>
+                          <div className="space-y-2">
+                            {category.links.map((link, linkIdx) => {
+                              const slug = link
+                                .toLowerCase()
+                                .replace(/\s+/g, '-')
+                                .replace(/[^a-z0-9\-]/g, '');
+                              return (
+                                <Link
                                   key={linkIdx}
-                                  href="#"
+                                  to={`/placements/${slug}`}
+                                  onClick={() => setIsMenuOpen(false)}
                                   className="block text-white py-3 px-4 hover:bg-white/20 transition-colors rounded-lg border-b border-white/20"
                                 >
                                   {link}
-                                </a>
-                              ))}
-                            </div>
+                                </Link>
+                              );
+                            })}
                           </div>
-                        ))}
+                        </div>
+                      ))}
                     </div>
                   ) : (
+                    // For items with a simple links array
                     <div className="space-y-2">
-                      {menuItems
-                        .find(item => item.id === activeSubmenu)
-                        ?.links?.map((link, idx) => (
-                          <a
+                      {menuItems.find(item => item.id === activeSubmenu)?.links?.map((link, idx) => {
+                        const slug = link
+                          .toLowerCase()
+                          .replace(/\s+/g, '-')
+                          .replace(/[^a-z0-9\-]/g, '');
+                        return (
+                          <Link
                             key={idx}
-                            href="#"
+                            to={`/placements/${slug}`}
+                            onClick={() => setIsMenuOpen(false)}
                             className="block text-white py-3 px-4 hover:bg-white/20 transition-colors rounded-lg border-b border-white/20"
                           >
                             {link}
-                          </a>
-                        ))}
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
