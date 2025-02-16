@@ -2,6 +2,8 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Placements from './pages/Placements';
+import Facilities from './pages/Facilities';
+import Scholarship from './pages/Scholarship';
 // Import other pages/components as needed
 
 const App: React.FC = () => {
@@ -12,6 +14,8 @@ const App: React.FC = () => {
         {/* Other routes */}
         <Route path="/placements" element={<Navigate to="/placements/about-us" />} />
         <Route path="/placements/:subpage" element={<Placements />} />
+        <Route path="/Students/facilities" element={<Facilities/>} />
+        <Route path="/Students/scholarships" element={<Scholarship/>} />
       </Routes>
     </BrowserRouter>
   );

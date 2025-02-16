@@ -80,7 +80,7 @@ const Navbar = () => {
     {
       id: 7,
       title: 'STUDENTS',
-      links: ['Activities', 'Achievements', 'Clinical Counselling', 'Scholarships', 'Hostel', 'Students Mess', 'Download', 'Convocation 2023', 'Fees']
+      links: ['Activities', 'Achievements', 'Clinical Counselling', 'Scholarships', 'Hostel', 'Students Mess','Facilities', 'Download', 'Convocation 2023', 'Fees']
     },
     {
       id: 8,
@@ -183,7 +183,7 @@ const Navbar = () => {
                               return (
                                 <Link
                                   key={linkIdx}
-                                  to={`/placements/${slug}`}
+                                  to={`/${menuItems.find(item => item.id === activeSubmenu)?.title.toLowerCase().replace(/\s+/g, '-')}/${slug}`}
                                   onClick={() => setIsMenuOpen(false)}
                                   className="block text-white py-3 px-4 hover:bg-white/20 transition-colors rounded-lg border-b border-white/20"
                                 >
@@ -206,7 +206,7 @@ const Navbar = () => {
                         return (
                           <Link
                             key={idx}
-                            to={`/placements/${slug}`}
+                            to={`/${menuItems.find(item => item.id === activeSubmenu)?.title.toLowerCase().replace(/\s+/g, '-')}/${slug}`}
                             onClick={() => setIsMenuOpen(false)}
                             className="block text-white py-3 px-4 hover:bg-white/20 transition-colors rounded-lg border-b border-white/20"
                           >
