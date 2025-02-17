@@ -4,6 +4,10 @@ import Navbar from './components/Navbar';
 import Placements from './pages/Placements';
 import Facilities from './pages/Facilities';
 import Scholarship from './pages/Scholarship';
+import Governance from './pages/Governance';
+import Department from './pages/Department';
+
+
 // Import other pages/components as needed
 
 const App: React.FC = () => {
@@ -16,6 +20,10 @@ const App: React.FC = () => {
         <Route path="/placements/:subpage" element={<Placements />} />
         <Route path="/Students/facilities" element={<Facilities/>} />
         <Route path="/Students/scholarships" element={<Scholarship/>} />
+        <Route path="/governance" element={<Navigate to="/governance/board-of-governors" />} />
+        <Route path="/governance/:subpage" element={<Governance />} />
+        <Route path="/department" element={<Navigate to="/department/basic-science" />} />
+        <Route path="/department/:subpage" element={<Department />} />
       </Routes>
     </BrowserRouter>
   );
