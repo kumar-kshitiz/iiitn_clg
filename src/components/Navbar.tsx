@@ -80,7 +80,7 @@ const Navbar = () => {
     {
       id: 7,
       title: 'STUDENTS',
-      links: ['Activity', 'Achievements', 'Clinical Counselling', 'Scholarships', 'Hostel', 'Students Mess','Facilities', 'Download', 'Convocation 2023', 'Fees']
+      links: ['Activities', 'Achievements', 'Clinical Counselling', 'Scholarships', 'Hostel', 'Students Mess','Facilities', 'Download', 'Convocation 2023', 'Fees']
     },
     {
       id: 8,

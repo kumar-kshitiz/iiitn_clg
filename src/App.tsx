@@ -18,8 +18,10 @@ const App: React.FC = () => {
         <Route path="/placements/:subpage" element={<Placements />} />
         <Route path="/students/facilities" element={<Facilities />} />
         <Route path="/students/scholarships" element={<Scholarship />} />
-        <Route path="/governance/:subpage" element={<Governance />} />
+        <Route path="/governance/*" element={<Governance />} />
         <Route path="/department/:subpage" element={<Department />} />
+        <Route path="/governance/:subpage/*" element={<Governance />} />
+        
       </Routes>
     </BrowserRouter>
   );
