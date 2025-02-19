@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Placements from './pages/Placements';
 import Facilities from './pages/Facilities';
 import Scholarship from './pages/Scholarship';
+import Home from './pages/Home.tsx';
 // Import other pages/components as needed
 
 const App: React.FC = () => {
@@ -12,6 +13,7 @@ const App: React.FC = () => {
       <Navbar />
       <Routes>
         {/* Other routes */}
+        <Route path="/" element={<Home/>} />
         <Route path="/placements" element={<Navigate to="/placements/about-us" />} />
         <Route path="/placements/:subpage" element={<Placements />} />
         <Route path="/Students/facilities" element={<Facilities/>} />
