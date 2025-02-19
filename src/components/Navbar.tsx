@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X, Search } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
+import "../styles/navbar.css";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
