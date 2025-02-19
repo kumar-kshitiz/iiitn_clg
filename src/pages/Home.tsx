@@ -3,10 +3,12 @@ import { useEffect, useRef, useState } from "react";
 // import Image from 'next/image';
 import "../styles/home.css";
 
+ 
+
 const Home: React.FC = () =>{
     const keypoints = [
         {
-          imgSrc: "./images/deal.png",
+          imgSrc: "/images/deal.png",
           title: "INDUSTRY ACADEMIA COLLABORATION",
           points: [
             "Tie up with Tata Consultancy Services Ltd as Industry Partner.",
@@ -39,7 +41,17 @@ const Home: React.FC = () =>{
           imgSrc: "/images/news.jpg"
         }
       ];
-
+      
+      const cardData = [
+        {
+          title: "AMD",
+          description:
+            "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Laborum id molestiae adipisci necessitatibus et, dolor labore ipsum quam distinctio nostrum quo sunt quos in iusto vitae saepe assumenda odit possimus!",
+          image: "Group 117.png",
+          owner: "Markfortez, enventa user",
+        },
+        // Add more cards as needed
+      ];
       const events = [
         {
           date: "14 Feb",
@@ -56,7 +68,7 @@ const Home: React.FC = () =>{
           title: "Game Dev Speech",
           location: "Academic block, Seminar Hall"
         }
-        
+
       ];
 
     const cards = Array(8).fill({
