@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@backend/*": ["backend/src/*"]
+    }
+  },
+  "include": [
+    "frontend/src/**/*",  // ✅ Ensure frontend TypeScript works
+    "backend/src/global.d.ts" // ✅ Allow global types for backend
+  ],
+  "exclude": [
+    "node_modules",
+    "backend/dist"  // ✅ Ensure backend build files are ignored
+  ]
+}
