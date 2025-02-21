@@ -18,6 +18,8 @@ mongoose
   .catch((err) => console.error("MongoDB connection error:", err));
 
 app.use("/scholarships", scholarshipRoutes);
+app.use("/uploads", express.static("uploads"));
+
 
 const PORT: number = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
