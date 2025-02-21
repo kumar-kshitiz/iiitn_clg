@@ -2,12 +2,12 @@ import React from 'react';
 import { MenuItem } from '../types';
 import * as Icons from 'lucide-react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';  // ✅ Import useNavigate for routing
 
 interface SidebarProps {
   items: MenuItem[];
   activeItem: string;
   expandedMenus: string[];
-  onItemClick: (id: string) => void;
   onToggleMenu: (id: string) => void;
 }
 
@@ -15,9 +15,10 @@ const Sidebar: React.FC<SidebarProps> = ({
   items,
   activeItem,
   expandedMenus,
-  onItemClick,
   onToggleMenu
 }) => {
+  const navigate = useNavigate();  // ✅ React Router navigation function
+
   return (
     <div className="w-64 bg-neutral-900 min-h-screen p-4">
       <div className="mb-8">
@@ -36,7 +37,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   if (hasSubItems) {
                     onToggleMenu(item.id);
                   } else {
-                    onItemClick(item.id);
+                    navigate(item.path || "/");  // ✅ Navigate on item click
                   }
                 }}
                 className={`w-full text-left p-3 rounded-lg flex items-center justify-between ${
@@ -65,7 +66,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   {item.subItems.map((subItem) => (
                     <button
                       key={subItem.id}
-                      onClick={() => onItemClick(subItem.id)}
+                      onClick={() => navigate(subItem.path || "/")}  // ✅ Navigate on submenu click
                       className={`w-full text-left p-2 rounded-lg ${
                         activeItem === subItem.id
                           ? 'bg-blue-600 text-white'
@@ -85,4 +86,4 @@ const Sidebar: React.FC<SidebarProps> = ({
   );
 }
 
-export default Sidebar
+export default Sidebar;

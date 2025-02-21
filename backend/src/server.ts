@@ -2,7 +2,7 @@ import express, { Application } from "express";
 import mongoose, { ConnectOptions } from "mongoose";
 import cors from "cors";
 
-import scholarshipRoutes from "../routes/scholarship.js";
+import scholarshipRoutes from "../routes/scholarship";
 
 const app: Application = express();
 
