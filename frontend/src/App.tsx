@@ -13,6 +13,9 @@ import Admissions from './pages/Admissions';
 import Alumni from './pages/Alumni';
 import NIRF from './pages/NIRF';
 import Others from './pages/Others';
+import Activity from './pages/Activity';
+import Achievement from './pages/Achievement';
+
 const App: React.FC = () => {
   return (
     <BrowserRouter>
@@ -36,6 +39,9 @@ const App: React.FC = () => {
         <Route path="/nirf/:subpage" element={<NIRF />} />
         <Route path="/others" element={<Navigate to="/others/consultancy" />} />
         <Route path="/others/:subpage" element={<Others />} />
+        <Route path="/students/activities" element={<Activity/>} />
+        <Route path="/students/achievements" element={<Achievement />} />
+        
       </Routes>
     </BrowserRouter>
   );

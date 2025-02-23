@@ -77,6 +77,8 @@ const Home: React.FC = () =>{
         imgSrc: "/images/Group 117.png",
         owner: "Markfortez, enventa user"
       });
+
+      
     
       const festData = [
         {
@@ -272,6 +274,7 @@ const Home: React.FC = () =>{
         ))}
       </div>
     </div>
+    
 
 
         <div className="fests mt-5 p-5 border-t border-black/30">
