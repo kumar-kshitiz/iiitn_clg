@@ -1,107 +1,599 @@
 import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 
-const departmentTabs = [
+/**
+ * Full department data structure:
+ *  - Each department has a slug, label, and an array of subpages.
+ *  - Each subpage has its own slug, label, and JSX content.
+ */
+const departments = [
   {
     slug: 'basic-science',
     label: 'Basic Science',
-    content: (
-      <>
-        <p>
-          The Basic Science department at IIIT Nagpur lays the foundation for interdisciplinary research. Our laboratories are equipped with cutting‐edge technology to explore physics, chemistry, mathematics, and emerging scientific phenomena.
-        </p>
-        <ul className="list-disc pl-6">
-          <li>State-of-the-art research labs and equipment.</li>
-          <li>Collaborative projects across disciplines.</li>
-          <li>Dedicated faculty with extensive research backgrounds.</li>
-          <li>Regular seminars and publication in top journals.</li>
-        </ul>
-      </>
-    ),
-    image: 'https://source.unsplash.com/600x400/?science,lab'
+    subpages: [
+      {
+        slug: 'about-department',
+        label: 'About Department',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">About Basic Science Department</h2>
+            <p>
+              The Basic Science department lays the foundation for all engineering disciplines,
+              covering Mathematics, Physics, and Chemistry. It emphasizes strong analytical and
+              problem-solving skills.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'bos',
+        label: 'BoS',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">Board of Studies (BoS)</h2>
+            <p>
+              The Board of Studies reviews and updates the curriculum, ensuring alignment with
+              academic and industry standards. It includes senior faculty and external experts.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'achievements',
+        label: 'Achievements',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">Achievements</h2>
+            <p>
+              Our faculty and students in Basic Science have published numerous research papers in
+              reputed journals, received grants, and contributed significantly to interdisciplinary
+              projects.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'research',
+        label: 'Research',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">Research Areas</h2>
+            <p>
+              From advanced material science to applied mathematics, the department fosters
+              innovative research that bridges theory and real-world applications.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'faculty',
+        label: 'Faculty',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">Our Faculty</h2>
+            <p>
+              Our faculty includes PhD holders from prestigious institutions, bringing extensive
+              teaching and research experience in their respective fields.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'staff',
+        label: 'Staff',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">Supporting Staff</h2>
+            <p>
+              Dedicated laboratory assistants, administrative staff, and technical experts
+              contribute to the smooth operation of the department.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'projects',
+        label: 'Projects',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">Ongoing Projects</h2>
+            <p>
+              The Basic Science department collaborates with industry and government agencies on
+              projects ranging from environmental monitoring to computational modeling.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'laboratory',
+        label: 'Laboratory',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">Laboratory Facilities</h2>
+            <p>
+              Equipped with modern instruments for Physics, Chemistry, and interdisciplinary
+              experiments, our labs offer hands-on experience to students.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'events',
+        label: 'Events',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">Departmental Events</h2>
+            <p>
+              Seminars, workshops, and guest lectures by leading scientists and industry
+              professionals are regularly organized for knowledge sharing.
+            </p>
+          </div>
+        ),
+      },
+    ],
   },
   {
     slug: 'computer-science',
     label: 'Computer Science',
-    content: (
-      <>
-        <p>
-          Our Computer Science department is at the forefront of technological innovation. Emphasizing both theory and practical application, the department offers rigorous courses and research opportunities in artificial intelligence, machine learning, cybersecurity, and software development.
-        </p>
-        <ul className="list-disc pl-6">
-          <li>Advanced programming and algorithm design labs.</li>
-          <li>Industry collaborations with leading tech giants.</li>
-          <li>Hackathons, coding competitions, and innovation challenges.</li>
-          <li>Cutting-edge research in AI, ML, and data science.</li>
-        </ul>
-      </>
-    ),
-    image: 'https://source.unsplash.com/600x400/?computer,code'
+    subpages: [
+      {
+        slug: 'about-department',
+        label: 'About Department',
+        content: (
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">About Computer Science Department</h2>
+            <p>
+              The Computer Science department focuses on AI, ML, Data Science, and software
+              engineering. Students gain practical exposure through projects and industry
+              internships.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'bos',
+        label: 'BoS',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Board of Studies (BoS)</h2>
+            <p>
+              The Board of Studies continually refines the curriculum to stay ahead of technological
+              trends, ensuring graduates are industry-ready.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'achievements',
+        label: 'Achievements',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Achievements</h2>
+            <p>
+              The department has secured top ranks in coding competitions and produced numerous
+              patents and high-impact publications.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'research',
+        label: 'Research',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Research Areas</h2>
+            <p>
+              Ongoing research includes AI-driven healthcare, cloud computing optimizations, and
+              blockchain-based security frameworks.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'faculty',
+        label: 'Faculty',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Our Faculty</h2>
+            <p>
+              Expert faculty with extensive research backgrounds in machine learning, data mining,
+              systems, and more.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'staff',
+        label: 'Staff',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Supporting Staff</h2>
+            <p>
+              Skilled lab technicians and administrative personnel ensure efficient department
+              operations.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'projects',
+        label: 'Projects',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Ongoing Projects</h2>
+            <p>
+              Collaborative research with tech giants and government bodies on cutting-edge
+              technologies, from autonomous systems to big data analytics.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'laboratory',
+        label: 'Laboratory',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Laboratory Facilities</h2>
+            <p>
+              State-of-the-art computing labs equipped with high-performance servers, GPU clusters,
+              and specialized software tools.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'events',
+        label: 'Events',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Departmental Events</h2>
+            <p>
+              Hackathons, coding marathons, and tech talks featuring experts from industry and
+              academia.
+            </p>
+          </div>
+        ),
+      },
+    ],
   },
   {
     slug: 'electronics-communication',
     label: 'Electronics & Communication',
-    content: (
-      <>
-        <p>
-          The Electronics &amp; Communication department focuses on both analog and digital communication systems. With modern laboratories and research initiatives in IoT, signal processing, and VLSI design, students gain hands-on experience and real-world skills.
-        </p>
-        <ul className="list-disc pl-6">
-          <li>Modern labs with advanced instrumentation.</li>
-          <li>Strong industry interface and internship opportunities.</li>
-          <li>Workshops on emerging technologies like IoT and 5G.</li>
-          <li>Robust curriculum updated with global trends.</li>
-        </ul>
-      </>
-    ),
-    image: 'https://source.unsplash.com/600x400/?electronics,communication'
+    subpages: [
+      {
+        slug: 'about-department',
+        label: 'About Department',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">About ECE Department</h2>
+            <p>
+              The ECE department focuses on VLSI, embedded systems, communication protocols, and
+              signal processing, providing a blend of theory and practical labs.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'bos',
+        label: 'BoS',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Board of Studies (BoS)</h2>
+            <p>
+              The BoS ensures the ECE curriculum remains current with evolving industry standards,
+              covering topics like 5G, IoT, and more.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'achievements',
+        label: 'Achievements',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Achievements</h2>
+            <p>
+              Students and faculty have filed patents in antenna design and contributed to
+              high-impact journals in communications technology.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'research',
+        label: 'Research',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Research Areas</h2>
+            <p>
+              Active research in wireless communications, sensor networks, and hardware
+              accelerators for real-time processing.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'faculty',
+        label: 'Faculty',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Our Faculty</h2>
+            <p>
+              Experienced professors with international exposure and specialization in cutting-edge
+              ECE domains.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'staff',
+        label: 'Staff',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Supporting Staff</h2>
+            <p>
+              Laboratory engineers and administrative staff support the department’s day-to-day
+              academic and research activities.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'projects',
+        label: 'Projects',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Ongoing Projects</h2>
+            <p>
+              Industry-sponsored research in IoT-enabled devices, sensor integration, and energy
+              harvesting technologies.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'laboratory',
+        label: 'Laboratory',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Laboratory Facilities</h2>
+            <p>
+              Fully equipped labs for circuit design, signal processing, robotics, and microcontroller
+              programming.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'events',
+        label: 'Events',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Departmental Events</h2>
+            <p>
+              Seminars on cutting-edge ECE topics, design contests, and industrial visits for
+              hands-on exposure.
+            </p>
+          </div>
+        ),
+      },
+    ],
   },
   {
     slug: 'doctoral-programme',
     label: 'Doctoral Programme',
-    content: (
-      <>
-        <p>
-          The Doctoral Programme at IIIT Nagpur is designed to nurture research excellence. Our PhD candidates work on innovative projects under the guidance of renowned scholars and collaborate with global research communities.
-        </p>
-        <ul className="list-disc pl-6">
-          <li>Rigorous research methodology training.</li>
-          <li>Interdisciplinary research opportunities.</li>
-          <li>State-of-the-art research facilities and funding support.</li>
-          <li>Regular international conferences and workshops.</li>
-        </ul>
-      </>
-    ),
-    image: 'https://source.unsplash.com/600x400/?research,phd'
+    subpages: [
+      {
+        slug: 'overview-phd',
+        label: 'Overview (PhD)',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">PhD Overview</h2>
+            <p>
+              Our Doctoral Programme fosters advanced research in interdisciplinary fields. Scholars
+              work closely with faculty and collaborate with global universities.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'doctoral-programmer-features',
+        label: 'Doctoral Programme Features',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Key Features</h2>
+            <ul className="list-disc list-inside space-y-2 mt-4">
+              <li>Flexible Coursework &amp; Research Plans</li>
+              <li>Scholarships &amp; Stipends for Full-Time Scholars</li>
+              <li>Access to Cutting-Edge Labs &amp; Computing Resources</li>
+              <li>Regular Seminars &amp; Conference Participation</li>
+            </ul>
+          </div>
+        ),
+      },
+      {
+        slug: 'research-areas',
+        label: 'Research Areas',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Focus Areas</h2>
+            <p>
+              Scholars can specialize in AI, ECE, Data Science, or interdisciplinary fields bridging
+              multiple engineering domains.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'operational-details',
+        label: 'Operational Details',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Programme Structure</h2>
+            <p>
+              A typical PhD requires coursework, a comprehensive exam, and original research leading
+              to a dissertation. Scholars must maintain consistent progress reviews.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'important-proformas',
+        label: 'Important Proformas',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Documents &amp; Forms</h2>
+            <p>
+              Download the required forms for PhD registration, thesis submission, and progression
+              reviews.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'checklists',
+        label: 'CheckLists',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Progress Checklists</h2>
+            <p>
+              Ensure timely submission of research proposals, progress reports, and dissertation
+              drafts using our official checklists.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'contact-us',
+        label: 'Contact Us',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Get in Touch</h2>
+            <p>
+              For any queries regarding the Doctoral Programme, email us at
+              <span className="text-orange-400"> phdadmissions@iiitn.ac.in</span>.
+            </p>
+          </div>
+        ),
+      },
+    ],
   },
   {
     slug: 'programs',
     label: 'Programs',
-    content: (
-      <>
-        <p>
-          The Programs subpage details the diverse academic offerings at IIIT Nagpur. From undergraduate courses to advanced postgraduate and doctoral studies, our programs are designed to equip students with both theoretical foundations and practical expertise.
-        </p>
-        <ul className="list-disc pl-6">
-          <li>B.Tech programs focused on emerging technologies.</li>
-          <li>Postgraduate diploma courses for specialized skills.</li>
-          <li>M.Tech and PhD programs fostering research and innovation.</li>
-          <li>Regular curriculum updates aligned with industry needs.</li>
-        </ul>
-      </>
-    ),
-    image: 'https://source.unsplash.com/600x400/?education,university'
-  }
+    subpages: [
+      {
+        slug: 'b-tech',
+        label: 'B. Tech',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">B.Tech Programs</h2>
+            <p>
+              Comprehensive undergraduate courses in CS and ECE, combining theoretical fundamentals
+              with practical labs.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'pg-diploma',
+        label: 'PG Diploma',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">PG Diploma</h2>
+            <p>
+              Short-term, industry-focused programs designed for working professionals seeking
+              specialized skills.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'phd',
+        label: 'PHD',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">PhD Programs</h2>
+            <p>
+              Doctoral studies under various departments, emphasizing high-impact research and
+              global collaborations.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'm-tech',
+        label: 'M. Tech',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">M.Tech Programs</h2>
+            <p>
+              Advanced postgraduate curriculum focusing on research, innovation, and practical
+              applications in engineering fields.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'curriculum',
+        label: 'Curriculum',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Curriculum</h2>
+            <p>
+              Detailed course structures, elective options, and credit requirements for each program
+              offered at IIIT Nagpur.
+            </p>
+          </div>
+        ),
+      },
+      {
+        slug: 'reports',
+        label: 'Reports',
+        content: (
+          <div>
+            <h2 className="text-2xl font-bold">Program Reports</h2>
+            <p>
+              Periodic academic and outcome-based reports highlighting the success and improvements
+              in our programs.
+            </p>
+          </div>
+        ),
+      },
+    ],
+  },
 ];
 
 const Department: React.FC = () => {
-  const { subpage } = useParams<{ subpage?: string }>();
-  const activeSlug = subpage || 'basic-science';
+  const { deptSlug, subSlug } = useParams<{
+    deptSlug?: string;
+    subSlug?: string;
+  }>();
 
-  const activeTab = departmentTabs.find((tab) => tab.slug === activeSlug);
+  // 1. If no deptSlug is provided, redirect to the first department (basic-science)
+  if (!deptSlug) {
+    return <Navigate to="/department/basic-science" replace />;
+  }
 
-  if (!activeTab) {
-    return <Navigate to="/department/basic-science" />;
+  // 2. Find the department by slug
+  const department = departments.find((d) => d.slug === deptSlug);
+  if (!department) {
+    // If deptSlug doesn't match any department, redirect to basic-science
+    return <Navigate to="/department/basic-science" replace />;
+  }
+
+  // 3. If no subSlug is provided, redirect to the first subpage of that department
+  if (!subSlug) {
+    const firstSubpage = department.subpages[0];
+    return <Navigate to={`/department/${deptSlug}/${firstSubpage.slug}`} replace />;
+  }
+
+  // 4. Find the subpage by subSlug
+  const page = department.subpages.find((p) => p.slug === subSlug);
+  if (!page) {
+    // If subSlug doesn't match any subpage, redirect to the first subpage
+    const firstSubpage = department.subpages[0];
+    return <Navigate to={`/department/${deptSlug}/${firstSubpage.slug}`} replace />;
   }
 
   return (
@@ -109,42 +601,47 @@ const Department: React.FC = () => {
       {/* Header */}
       <header className="bg-gray-800 shadow-md">
         <div className="container mx-auto px-4 py-6">
-          <h1 className="text-4xl font-bold">Departments at IIIT Nagpur</h1>
+          <h1 className="text-4xl font-bold">Department</h1>
         </div>
       </header>
 
-      {/* Subnavigation (Tabbed Navbar) */}
+      {/* Top-Level Department Navigation */}
       <nav className="bg-gray-800">
-        <div className="container mx-auto px-4 py-4 flex flex-wrap justify-center gap-4">
-          {departmentTabs.map((tab) => (
+        <div className="container mx-auto px-4 py-3 flex flex-wrap gap-3">
+          {departments.map((dept) => (
             <Link
-              key={tab.slug}
-              to={`/department/${tab.slug}`}
+              key={dept.slug}
+              to={`/department/${dept.slug}/${dept.subpages[0].slug}`}
               className={`px-4 py-2 rounded-full transition-colors ${
-                activeSlug === tab.slug ? 'bg-orange-600' : 'bg-gray-700 hover:bg-gray-600'
+                deptSlug === dept.slug ? 'bg-orange-600' : 'bg-gray-700 hover:bg-gray-600'
               }`}
             >
-              {tab.label}
+              {dept.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+
+      {/* Sub-Level Navigation (for the active department) */}
+      <nav className="bg-gray-800">
+        <div className="container mx-auto px-4 py-3 flex flex-wrap gap-3 justify-center">
+          {department.subpages.map((sp) => (
+            <Link
+              key={sp.slug}
+              to={`/department/${deptSlug}/${sp.slug}`}
+              className={`px-4 py-2 rounded-full transition-colors ${
+                subSlug === sp.slug ? 'bg-orange-600' : 'bg-gray-700 hover:bg-gray-600'
+              }`}
+            >
+              {sp.label}
             </Link>
           ))}
         </div>
       </nav>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-10">
-        <div className="flex flex-col md:flex-row items-center gap-8">
-          <div className="flex-1">
-            <img
-              src={activeTab.image}
-              alt={activeTab.label}
-              className="rounded-lg shadow-lg w-full object-cover transform hover:scale-105 transition duration-300"
-            />
-          </div>
-          <div className="flex-1 space-y-4">
-            <h2 className="text-3xl font-bold">{activeTab.label}</h2>
-            <div className="text-lg space-y-2">{activeTab.content}</div>
-          </div>
-        </div>
+      <main className="container mx-auto px-4 py-10 space-y-8">
+        {page.content}
       </main>
 
       {/* Footer */}

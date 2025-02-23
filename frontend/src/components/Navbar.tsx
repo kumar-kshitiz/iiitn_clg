@@ -3,6 +3,7 @@ import { Menu, X, Search } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import "../styles/navbar.css";
 
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSubmenu, setActiveSubmenu] = useState<number | null>(null);
@@ -15,18 +16,18 @@ const Navbar = () => {
       links: ['Act (PPP)', 'Statute', 'Institute Profile', 'Facilities', 'Annual Report', 'MoU'] 
     },
     { 
-      id: 2, 
-      title: 'GOVERNANCE', 
+      id: 2,
+      title: 'GOVERNANCE',
       categories: [
         {
           title: 'Committee',
-          links: ['Board Of Governors', 'Financial Committee', 'Senate', 'Building Works Committee']
+          links: ['Board Of Governors', 'Financial Committee', 'Senate', 'Building Works Committee'],
         },
         {
           title: 'Administration',
-          links: ['Chairman', 'Director', 'Registrar', 'Staff']
-        }
-      ]
+          links: ['Chairman', 'Director', 'Registrar', 'Staff'],
+        },
+      ],
     },
     {
       id: 3,
@@ -176,22 +177,57 @@ const Navbar = () => {
                             {category.title}
                           </h4>
                           <div className="space-y-2">
-                            {category.links.map((link, linkIdx) => {
-                              const slug = link
-                                .toLowerCase()
-                                .replace(/\s+/g, '-')
-                                .replace(/[^a-z0-9\-]/g, '');
-                              return (
-                                <Link
-                                  key={linkIdx}
-                                  to={`/${menuItems.find(item => item.id === activeSubmenu)?.title.toLowerCase().replace(/\s+/g, '-')}/${slug}`}
-                                  onClick={() => setIsMenuOpen(false)}
-                                  className="block text-white py-3 px-4 hover:bg-white/20 transition-colors rounded-lg border-b border-white/20"
-                                >
-                                  {link}
-                                </Link>
-                              );
-                            })}
+                          {category.links.map((link, linkIdx) => {
+                          // Make URL-friendly slugs
+                          const linkSlug = link
+                            .toLowerCase()
+                            .replace(/\s+/g, '-')
+                            .replace(/[^a-z0-9-]/g, '');
+
+                          // Identify the main item (e.g., "GOVERNANCE", "DEPARTMENT")
+                          const mainTitle = menuItems.find(item => item.id === activeSubmenu)?.title;
+
+                          // Identify the category (e.g., "Committee", "Administration", "Basic Science", etc.)
+                          const categorySlug = category.title
+                            .toLowerCase()
+                            .replace(/\s+/g, '-')
+                            .replace(/[^a-z0-9-]/g, '');
+
+                          // Decide the final path based on the main title & category
+                          let finalPath = `/${mainTitle?.toLowerCase().replace(/\s+/g, '-')}/${linkSlug}`;
+
+                          // For "GOVERNANCE", we want "/governance/committee/..." or "/governance/administration/..."
+                          if (mainTitle === 'GOVERNANCE') {
+                            if (category.title === 'Committee') {
+                              // e.g. /governance/committee/board-of-governors
+                              finalPath = `/governance/committee/${linkSlug}`;
+                            } else if (category.title === 'Administration') {
+                              // e.g. /governance/administration/chairman
+                              finalPath = `/governance/administration/${linkSlug}`;
+                            }
+                          }
+
+                          // For "DEPARTMENT", we want "/department/basic-science/about-department"
+                          if (mainTitle === 'DEPARTMENT') {
+                            // e.g. /department/basic-science/about-department
+                            finalPath = `/department/${categorySlug}/${linkSlug}`;
+                          }
+
+                          // If you need special handling for "ADMISSIONS," "ALUMNI," etc., you can add more conditions here
+
+                          return (
+                            <Link
+                              key={linkIdx}
+                              to={finalPath}
+                              onClick={() => setIsMenuOpen(false)}
+                              className="block text-white py-3 px-4 hover:bg-white/20 transition-colors rounded-lg border-b border-white/20"
+                            >
+                              {link}
+                            </Link>
+                          );
+                        })}
+
+
                           </div>
                         </div>
                       ))}
