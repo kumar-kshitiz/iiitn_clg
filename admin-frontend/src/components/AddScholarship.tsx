@@ -1,15 +1,17 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const AddScholarship: React.FC = () => {
   const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
     domicileState: "",
     schemeName: "",
     governedBy: "",
     link: "",
   });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -17,41 +19,25 @@ const AddScholarship: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!id) {
-      console.error("Scholarship ID is missing");
-      return;
-    }
+    setLoading(true);
+    setError("");
   
     try {
-      console.log("Submitting updated data:", formData);
-  
-      const response = await fetch(`http://localhost:5000/scholarships/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-  
-      if (!response.ok) {
-        const errorData = await response.json();
-        console.error("Server response error:", errorData);
-        return;
-      }
-  
-      const updatedScholarship = await response.json();
-      console.log("Updated successfully:", updatedScholarship);
+      const response = await axios.post("http://localhost:3000/scholarship/add", formData);
+      console.log(response.data);
       navigate("/students/scholarships");
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
+      setError(`Failed to add scholarship. ${err}`);
+    } finally {
+      setLoading(false);
     }
   };
   
-
   return (
     <div className="flex-1 p-8">
       <div className="bg-white rounded-lg shadow-lg p-6">
         <h2 className="text-2xl font-bold mb-6 text-gray-800">Add Scholarship</h2>
-
-        {/* Form to Add Scholarship */}
+        {error && <p className="text-red-500">{error}</p>}
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label className="block text-gray-700 font-semibold">Domicile State</label>
@@ -69,8 +55,8 @@ const AddScholarship: React.FC = () => {
             <label className="block text-gray-700 font-semibold">Link</label>
             <input type="url" name="link" value={formData.link} onChange={handleChange} className="w-full p-2 border rounded-lg" required />
           </div>
-          <button type="submit" className="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
-            Add
+          <button type="submit" className="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors" disabled={loading}>
+            {loading ? "Adding..." : "Add"}
           </button>
         </form>
       </div>

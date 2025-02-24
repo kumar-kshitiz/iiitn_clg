@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import Placements from './pages/Placements';
 import Facilities from './pages/Facilities';
 import Scholarship from './pages/Scholarship';
@@ -28,6 +29,7 @@ const App: React.FC = () => {
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/ManageNews" element={<ManageNews />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 };

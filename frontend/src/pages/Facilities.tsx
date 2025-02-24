@@ -9,7 +9,7 @@ interface FacilityProps {
 }
 
 const FacilityCard: React.FC<FacilityProps> = ({ title, description, icon, imageUrl }) => (
-  <div className="bg-orange-500 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105">
+  <div className="bg-gray-100 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105">
     <div className="h-48 overflow-hidden">
       <img 
         src={imageUrl} 
@@ -70,7 +70,7 @@ const facilities = [
 
 function Facilities() {
   return (
-    <div className="min-h-screen bg-gray-800 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen  py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">

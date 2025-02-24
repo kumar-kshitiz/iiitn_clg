@@ -5,16 +5,16 @@ import Sidebar from './components/Sidebar';
 import { MenuItem, Section } from './types';
 
 const menuItems: MenuItem[] = [
-//   {
-//     id: 'about',
-//     title: 'About Us',
-//     icon: 'Info',
-//     subItems: [
-//       { id: 'about-history', title: 'History' },
-//       { id: 'about-mission', title: 'Mission & Vision' },
-//       { id: 'about-leadership', title: 'Leadership' }
-//     ]
-//   },
+  {
+    id: 'update',
+    title: 'Update',
+    icon: 'Info',
+    subItems: [
+      { id: 'about-history', title: 'Events',path: "/update/events"  },
+      { id: 'about-mission', title: 'Student News',path: "/students/updates" },
+      { id: 'about-leadership', title: 'Latest News' }
+    ]
+  },
 //   {
 //     id: 'governance',
 //     title: 'Governance',

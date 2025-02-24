@@ -1,23 +1,34 @@
 import express, { Application } from "express";
-import mongoose, { ConnectOptions } from "mongoose";
+import mongoose from "mongoose";
 import cors from "cors";
-
-import scholarshipRoutes from "../routes/scholarship";
+import scholarshipRoutes from "./routes/scholarship";
+import eventRoutes from "./routes/eventUpdate";
+import studentUpdates from "./routes/studentUpdates";
 
 const app: Application = express();
+const PORT = 3000;
+
+// ✅ Allow requests from frontend (localhost:5173)
+app.use(cors({
+  origin: ["http://localhost:5173", "http://localhost:5174"],
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
 
 app.use(express.json());
-app.use(cors());
 
-mongoose
-  .connect("mongodb://localhost:27017/collegeDB", {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  } as ConnectOptions) // Properly typecast
-  .then(() => console.log("MongoDB connected"))
-  .catch((err) => console.error("MongoDB connection error:", err));
+// ✅ MongoDB Connection
+mongoose.connect("mongodb://127.0.0.1:27017/collegeDB")
+  .then(() => console.log("✅ Connected to MongoDB (Database: collegeDB)"))
+  .catch(err => console.error("❌ MongoDB connection error:", err));
 
-app.use("/scholarships", scholarshipRoutes);
+app.use("/scholarship", scholarshipRoutes);
+app.use("/events", eventRoutes);
+app.use("/students", studentUpdates); // Register routes
 
-const PORT: number = 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// Serve static files (for accessing PDFs)
+app.use("/uploads", express.static("uploads"));
+
+app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+});

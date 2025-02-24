@@ -5,7 +5,10 @@ import Scholarship from "./components/Scholarship"; //  for Scholarships
 // import Clubs from "./Clubs"; // Another example 
 import AddScholarship from "./components/AddScholarship";
 import EditScholarship from "./components/EditScholarship";
+import UpdateEvent from "./components/EventUpdate";
 import React from "react";
+import UpdateStudent from "./components/StudentUpdate";
+// import { menuItems } from "./menuItems";
 
 function App() {
   return (
@@ -16,8 +19,9 @@ function App() {
         <Route path="/students/scholarships" element={<Scholarship />} />
         <Route path="/students/scholarships/add" element={<AddScholarship />} />
         <Route path="/students/scholarships/edit/:id" element={<EditScholarship />} />
-        {/* <Route path="/students/activities" element={<Activities />} />
-        <Route path="/students/clubs" element={<Clubs />} /> */}
+        <Route path="/update/events" element={<UpdateEvent/>}/> 
+        <Route path="/students/updates" element={<UpdateStudent/>}/> 
+      
       </Routes>
     </Router>
   );
